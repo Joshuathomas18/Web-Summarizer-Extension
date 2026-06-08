@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #0b0f19 0%, #111827 100%);
+      --card-bg: rgba(17, 24, 39, 0.6);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --primary-color: #6366f1;
+      --primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      --accent-color: #10b981;
+      --shadow-glow: 0 0 15px rgba(99, 102, 241, 0.4);
+    }
+
+    body {
+      width: 380px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 16px;
+      background: var(--bg-gradient);
+      color: var(--text-primary);
+      box-sizing: border-box;
+    }
+
+    h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
+      margin: 0 0 12px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      letter-spacing: -0.02em;
+    }
+
+    .badge {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(99, 102, 241, 0.15);
+      color: #818cf8;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      box-shadow: 0 0 10px rgba(99, 102, 241, 0.1);
+    }
+
+    .btn-container {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    button {
+      width: 100%;
+      background: var(--primary-gradient);
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-glow), 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+      filter: brightness(1.1);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      background: #374151;
+      color: #9ca3af;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    #output {
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 8px;
+      max-height: 280px;
+      height: 200px;
+      overflow-y: auto;
+      font-size: 13px;
+      line-height: 1.6;
+      white-space: normal;
+      color: #e5e7eb;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+      box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    #output h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      margin: 14px 0 6px 0;
+      color: #818cf8;
+      font-weight: 700;
+    }
+
+    #output h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 15px;
+      margin: 16px 0 8px 0;
+      color: #a78bfa;
+      font-weight: 700;
+    }
+
+    #output strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .bullet-item {
+      display: block;
+      margin: 4px 0 4px 8px;
+      color: #d1d5db;
+    }
+
+
+    #output::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    #output::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    #output::-webkit-scrollbar-thumb {
+      background-color: rgba(255, 255, 255, 0.15);
+      border-radius: 3px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--text-secondary);
+      border-radius: 50%;
+      transition: background-color 0.3s;
+    }
+
+    .dot.active {
+      background-color: var(--accent-color);
+      box-shadow: 0 0 8px var(--accent-color);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.7; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Rec topics and QA styles */
+    .rec-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #818cf8;
+      margin: 12px 0 6px 0;
+    }
+    .rec-topics-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .topic-pill {
+      background: rgba(99, 102, 241, 0.12);
+      color: #c7d2fe;
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-weight: 500;
+    }
+    .topic-pill:hover {
+      background: rgba(99, 102, 241, 0.25);
+      border-color: #818cf8;
+      transform: translateY(-1px);
+    }
+    .qa-section {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+      display: none; /* Shown only after summary is loaded */
+    }
+    .qa-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #818cf8;
+      margin: 0 0 8px 0;
+    }
+    .qa-input-group {
+      display: flex;
+      gap: 6px;
+    }
+    #qaInput {
+      flex: 1;
+      background: rgba(17, 24, 39, 0.8);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 8px 10px;
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    #qaInput:focus {
+      border-color: var(--primary-color);
+    }
+    #qaBtn {
+      width: auto;
+      padding: 8px 14px;
+      font-size: 12px;
+      border-radius: 6px;
+      margin: 0;
+    }
+    .qa-answer-box {
+      margin-top: 8px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 6px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #d1d5db;
+      max-height: 120px;
+      overflow-y: auto;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h3>
+    LangGraph Reader 
+    <div>
+      <span class="badge" id="cacheBadge" style="display:none; background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3);">Cached</span>
+      <span class="badge">Multi-Agent</span>
+    </div>
+  </h3>
+  <div class="btn-container">
+    <button id="runBtn">
+      <span>Summarize Page</span>
+    </button>
+  </div>
+  <div id="output">Checking cache status...</div>
+
+  <!-- Recommendations container -->
+  <div id="recContainer" style="display:none;">
+    <div class="rec-title">Recommended Topics</div>
+    <div id="recTopics" class="rec-topics-container"></div>
+  </div>
+
+  <!-- QA section -->
+  <div class="qa-section" id="qaSection">
+    <div class="qa-title">Ask a Question</div>
+    <div class="qa-input-group">
+      <input type="text" id="qaInput" placeholder="Ask about this page...">
+      <button id="qaBtn">Ask</button>
+    </div>
+    <div class="qa-answer-box" id="qaAnswer"></div>
+  </div>
+
+  <div class="footer">
+    <div class="status-indicator">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">Ready</span>
+    </div>
+    <span>v1.1.0</span>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
+

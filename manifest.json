@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Stateful Web Summarizer",
+  "version": "1.0",
+  "description": "Streams stateful multi-agent insights via LangGraph workflows.",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
